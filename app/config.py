@@ -2,7 +2,8 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = os.environ.get("ORDER_TO_AUDIT_DB", str(BASE_DIR / "data" / "order_to_audit.db"))
+_DEFAULT_DB = "/tmp/order_to_audit.db" if os.environ.get("VERCEL") else str(BASE_DIR / "data" / "order_to_audit.db")
+DB_PATH = os.environ.get("ORDER_TO_AUDIT_DB", _DEFAULT_DB)
 SECRET_KEY = os.environ.get("SECRET_KEY", "nit-trichy-cdi-order-to-audit-secret-2026")
 
 # Factory Identity (Tamil Nadu)
