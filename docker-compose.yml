@@ -1,0 +1,11 @@
+services:
+  order-to-audit:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ORDER_TO_AUDIT_DB=/app/data/order_to_audit.db
+      - SECRET_KEY=change-me-in-production
+    restart: unless-stopped
