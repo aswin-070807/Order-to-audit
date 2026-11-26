@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cauvery Crunch — Order-to-Audit System</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Cauvery Crunch Foods — Order-to-Audit</h1>
+    <div class="topbar-right">
+      <span id="net-status" class="badge badge-success">Online</span>
+      <span id="user-badge" class="badge badge-info hidden"></span>
+      <button id="logout-btn" class="btn-secondary btn-sm hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN VIEW -->
+    <section id="login-view" class="card" style="max-width: 520px; margin: 40px auto;">
+      <h2>Sign In</h2>
+      <p style="color: var(--muted); font-size: 0.88rem;">
+        Role-based access for Salesman, Factory Admin, Production Supervisor, External Auditor (read-only), and Owner.
+      </p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" type="text" required placeholder="e.g. salesman_a" />
+        <label for="password">Password</label>
+        <input id="password" type="password" required value="pass123" />
+        <button type="submit" style="width: 100%;">Login</button>
+      </form>
+      <div style="margin-top: 16px;">
+        <label>Quick Demo Logins (password: <code>pass123</code>)</label>
+        <div id="demo-buttons" class="demo-grid"></div>
+      </div>
+    </section>
+
+    <!-- MAIN APP SHELL -->
+    <section id="app-view" class="hidden">
+      <div id="role-tabs" class="tabs"></div>
+      <div id="tab-content"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
